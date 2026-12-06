@@ -204,10 +204,10 @@ class FilmController extends Controller
         // 4. Crear la nueva película
         $newFilm = [
             'name' => $request->name,
-            'year' => $request->year,
+            'year' => (int) $request->year,
             'genre' => $request->genre,
             'country' => $request->country,
-            'duration' => $request->duration,
+            'duration' => (int) $request->duration,
             'img_url' => $request->img_url
         ];
 
