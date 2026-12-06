@@ -56,11 +56,41 @@ class FilmController extends Controller
 
         foreach ($films as $film) {
             if ($film['year'] >= $year) {
-                $new_films[] = $film; 
+                $new_films[] = $film;
             }
         }
 
         return view('films.list', ['films' => $new_films, 'title' => $title]);
+    }
+
+    /**
+     * Lista TODAS las películas o filtra x año o categoría.
+     */
+    public function listFilms($year = null, $genre = null)
+    {
+        $films_filtered = [];
+
+        $title = 'Listado de todas las pelis';
+        $films = FilmController::readFilms();
+
+        if (is_null($year) && is_null($genre)) {
+            return view('films.list', ['films' => $films, 'title' => $title]);
+        }
+
+        foreach ($films as $film) {
+            if ((! is_null($year) && is_null($genre)) && $film['year'] == $year) {
+                $title = 'Listado de todas las pelis filtrado x año';
+                $films_filtered[] = $film;
+            } elseif ((is_null($year) && ! is_null($genre)) && strtolower($film['genre']) == strtolower($genre)) {
+                $title = 'Listado de todas las pelis filtrado x categoria';
+                $films_filtered[] = $film;
+            } elseif (! is_null($year) && ! is_null($genre) && strtolower($film['genre']) == strtolower($genre) && $film['year'] == $year) {
+                $title = 'Listado de todas las pelis filtrado x categoria y año';
+                $films_filtered[] = $film;
+            }
+        }
+
+        return view('films.list', ['films' => $films_filtered, 'title' => $title]);
     }
 
     /**
@@ -120,20 +150,19 @@ class FilmController extends Controller
         return view('films.list', ['films' => $films, 'title' => 'Listado de pelis por año (ascendente)']);
     }
     /**
-    * Lista todas las películas ordenadas por año (ascendente)
-    */
+     * Lista todas las películas ordenadas por año (ascendente)
+     */
     public function countFilms()
     {
         $count = 0;
 
         $films = FilmController::readFilms();
 
-        
+
         foreach ($films as $film) {
             $count++;
         }
 
         return view('films.count', ['counter' => $count, 'title' => "Cantidad de películas " . $count]);
     }
-
 }
