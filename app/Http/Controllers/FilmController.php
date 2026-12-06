@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\Request;
 
 class FilmController extends Controller
 {
@@ -164,5 +165,78 @@ class FilmController extends Controller
         }
 
         return view('films.count', ['counter' => $count, 'title' => "Cantidad de películas " . $count]);
+    }
+
+    /**
+     * Crea la película validando lo siguiente:
+     * As a user I want to register new film in our films repository from main page.
+     * The data required will be:
+     * name, as free text
+     * year, as number
+     * genre, as free text
+     * country, as free text
+     * duraƟon, as number
+     * url image, as free text
+     *It is not allowed to add a film which url image is not correct.
+     * It is not allowed to add a film if it already exists.
+     */
+    public function createFilm(Request $request)
+    {
+        // 1. Validar los datos del formulario
+        $request->validate([
+            'name' => 'required|string',
+            'year' => 'required|integer',
+            'genre' => 'required|string',
+            'country' => 'required|string',
+            'duration' => 'required|integer|min:1',
+            'img_url' => 'required|string',
+        ]);
+
+        // 2. Comprobar si la película ya existe
+        if ($this->isFilm($request->name)) {
+            return redirect('/')
+                ->with('error', 'Esta película ya existe.');
+        }
+
+        // 3. Leer las películas existentes
+        $films = FilmController::readFilms();
+
+        // 4. Crear la nueva película
+        $newFilm = [
+            'name' => $request->name,
+            'year' => $request->year,
+            'genre' => $request->genre,
+            'country' => $request->country,
+            'duration' => $request->duration,
+            'img_url' => $request->img_url
+        ];
+
+        // 5. Añadir la película al array
+        $films[] = $newFilm;
+
+        // 6. Guardar las películas en el archivo JSON
+        Storage::put(
+            'public/films.json',
+            json_encode($films, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
+        );
+        
+        // 7. Mostrar todas las películas, incluida la nueva
+        return $this->listFilms();
+    }
+
+    /**
+     * Devuelve true si ya existe una película con ese nombre
+     */
+    public function isFilm($name): bool
+    {
+        $films = FilmController::readFilms();
+
+        foreach ($films as $film) {
+            if (strtolower($film['name']) == strtolower($name)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

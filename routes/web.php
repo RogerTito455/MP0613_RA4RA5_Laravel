@@ -32,3 +32,7 @@ Route::middleware('year')->group(function () {
 
     });
 });
+
+Route::group(['prefix' => 'filmin'], function () {
+    Route::post('film', [FilmController::class, 'createFilm'])->middleware('url')->name('film');
+});
