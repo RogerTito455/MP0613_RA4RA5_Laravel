@@ -2,6 +2,14 @@
 
 @section('title', 'Lista de Películas')
 
+@section('header')
+    @parent
+@endsection
+
+@section('footer')
+    @parent
+@endsection
+
 @section('content')
 
     @if (session('error'))
