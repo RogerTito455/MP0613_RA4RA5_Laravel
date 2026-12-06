@@ -3,40 +3,40 @@
         "name": "La Rosa Púrpura del Cairo",
         "year": 1985,
         "genre": "Drama",
-        "img_url": "https://es.web.img2.acsta.net/medias/nmedia/18/79/45/34/20253823.jpg",
-        "country": "Spain",
-        "duration": 100
+        "img_url": "https:\/\/upload.wikimedia.org\/wikipedia\/en\/c\/cd\/Rosa-purpura-do-cairo-poster02.jpg",
+        "country": "United States",
+        "duration": 82
     },
     {
         "name": "El Club de los Cinco",
         "year": 1985,
         "genre": "Comedia",
-        "img_url": "https://pics.filmaffinity.com/El_club_de_los_cinco-192309838-large.jpg",
-        "country": "Spain",
-        "duration": 100
+        "img_url": "https:\/\/upload.wikimedia.org\/wikipedia\/en\/d\/d1\/The_Breakfast_Club_poster.jpg",
+        "country": "United States",
+        "duration": 97
     },
     {
         "name": "Forrest Gump",
         "year": 1994,
         "genre": "Drama",
-        "img_url": "https://pics.filmaffinity.com/Forrest_Gump-212765827-large.jpg",
-        "country": "Spain",
-        "duration": 100
+        "img_url": "https:\/\/upload.wikimedia.org\/wikipedia\/en\/6\/67\/Forrest_Gump_poster.jpg",
+        "country": "United States",
+        "duration": 142
     },
     {
         "name": "Arrival",
         "year": 2016,
         "genre": "Ciencia Ficción",
-        "img_url": "https://pics.filmaffinity.com/La_llegada-686966912-large.jpg",
-        "country": "Spain",
-        "duration": 210
+        "img_url": "https:\/\/upload.wikimedia.org\/wikipedia\/en\/d\/df\/Arrival%2C_Movie_Poster.jpg",
+        "country": "United States",
+        "duration": 116
     },
     {
         "name": "As Bestas",
         "year": 2022,
         "genre": "Drama",
-        "img_url": "https://pics.filmaffinity.com/As_bestas-275688233-large.jpg",
-        "country": "spain",
-        "duration": 100
+        "img_url": "https:\/\/upload.wikimedia.org\/wikipedia\/en\/b\/b1\/The_Beasts_%282022_film%29_poster.jpg",
+        "country": "Spain",
+        "duration": 137
     }
 ]
