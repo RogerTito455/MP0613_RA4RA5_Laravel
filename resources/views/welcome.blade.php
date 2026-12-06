@@ -42,7 +42,7 @@
                     <a class="list-group-item list-group-item-action" href="{{ route('listFilms') }}">Todas las películas</a>
                     <a class="list-group-item list-group-item-action" href="{{ route('filmsByYear') }}">Películas por año</a>
                     <a class="list-group-item list-group-item-action" href="{{ route('filmsByGenre') }}">Películas por género</a>
-                    <a class="list-group-item list-group-item-action" href="{{ route('filmsBySortYear') }}">Películas ordenadas por año</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('filmsBySortYear') }}">Películas ordenadas por año (descendente)</a>
                     <a class="list-group-item list-group-item-action" href="{{ route('countFilms') }}">Contador de películas</a>
                 </div>
             </div>

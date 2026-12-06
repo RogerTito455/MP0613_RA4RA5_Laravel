@@ -138,7 +138,7 @@ class FilmController extends Controller
     }
 
     /**
-     * Lista todas las películas ordenadas por año (ascendente)
+     * Lista todas las películas ordenadas por año (descendente)
      */
     public function sortFilms()
     {
@@ -148,10 +148,10 @@ class FilmController extends Controller
             return $b['year'] - $a['year'];
         });
 
-        return view('films.list', ['films' => $films, 'title' => 'Listado de pelis por año (ascendente)']);
+        return view('films.list', ['films' => $films, 'title' => 'Listado de pelis por año (descendente)']);
     }
     /**
-     * Lista todas las películas ordenadas por año (ascendente)
+     * Cuenta todas las películas
      */
     public function countFilms()
     {
@@ -164,7 +164,7 @@ class FilmController extends Controller
             $count++;
         }
 
-        return view('films.count', ['counter' => $count, 'title' => "Cantidad de películas " . $count]);
+        return view('films.count', ['counter' => $count, 'title' => 'Cantidad de películas']);
     }
 
     /**
