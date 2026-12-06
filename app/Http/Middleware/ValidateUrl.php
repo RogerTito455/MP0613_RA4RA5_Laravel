@@ -19,7 +19,7 @@ class ValidateUrl
 
         // si la url de la imagen no es correcta, volver a welcome con error
         if (!filter_var($url, FILTER_VALIDATE_URL)) {
-            return redirect('/')->with('error', 'La URL de la imagen no es correcta');
+            return redirect('/')->withInput()->with('error', 'La URL de la imagen no es correcta');
         }
 
         return $next($request);

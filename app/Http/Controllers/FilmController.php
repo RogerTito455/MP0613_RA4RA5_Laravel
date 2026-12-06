@@ -195,6 +195,7 @@ class FilmController extends Controller
         // 2. Comprobar si la película ya existe
         if ($this->isFilm($request->name)) {
             return redirect('/')
+                ->withInput()
                 ->with('error', 'Esta película ya existe.');
         }
 

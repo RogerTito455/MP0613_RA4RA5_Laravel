@@ -59,34 +59,34 @@
 
                         <div class="form-group">
                             <label for="name">Nombre</label>
-                            <input type="text" class="form-control" name="name" id="name" required>
+                            <input type="text" class="form-control" name="name" id="name" value="{{ old('name') }}" required>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-sm-6">
                                 <label for="year">Año de estreno</label>
-                                <input type="number" class="form-control" name="year" id="year" required>
+                                <input type="number" class="form-control" name="year" id="year" value="{{ old('year') }}" required>
                             </div>
                             <div class="form-group col-sm-6">
                                 <label for="duration">Duración (min)</label>
-                                <input type="number" class="form-control" name="duration" id="duration" required>
+                                <input type="number" class="form-control" name="duration" id="duration" value="{{ old('duration') }}" required>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-sm-6">
                                 <label for="genre">Género</label>
-                                <input type="text" class="form-control" name="genre" id="genre" required>
+                                <input type="text" class="form-control" name="genre" id="genre" value="{{ old('genre') }}" required>
                             </div>
                             <div class="form-group col-sm-6">
                                 <label for="country">País</label>
-                                <input type="text" class="form-control" name="country" id="country" required>
+                                <input type="text" class="form-control" name="country" id="country" value="{{ old('country') }}" required>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label for="img_url">Imagen URL</label>
-                            <input type="text" class="form-control" name="img_url" id="img_url" placeholder="https://..." required>
+                            <input type="text" class="form-control" name="img_url" id="img_url" value="{{ old('img_url') }}" placeholder="https://..." required>
                         </div>
 
                         <input type="submit" class="btn btn-primary btn-block" value="Enviar" />
