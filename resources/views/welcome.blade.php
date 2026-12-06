@@ -1,36 +1,90 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.master')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movies List</title>
+@section('title', 'Lista de Películas')
 
-    <!-- Add Bootstrap CSS link -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+@section('content')
 
-    <!-- Include any additional stylesheets or scripts here -->
-</head>
+    @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+    @endif
 
-<body class="container">
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
 
-    <h1 class="mt-4">Lista de Peliculas</h1>
-    <ul>
-        <li><a href=/filmout/oldFilms>Pelis antiguas</a></li>
-        <li><a href=/filmout/newFilms>Pelis nuevas</a></li>
-        <li><a href="/filmout/filmsByYear">Películas por año</a></li>
-        <li><a href="/filmout/filmsByGenre">Películas por género</a></li>
-        <li><a href="{{ route('filmsBySortYear') }}">Películas ordenadas ascendentemente</a></li>
-        <li><a href="{{ route('countFilms') }}">Contador de películas</a></li>
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-    </ul>
-    <!-- Add Bootstrap JS and Popper.js (required for Bootstrap) -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-dark text-white">
+                    <h2 class="h5 mb-0">Lista de Películas</h2>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a class="list-group-item list-group-item-action" href="{{ route('oldFilms') }}">Pelis antiguas</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('newFilms') }}">Pelis nuevas</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('listFilms') }}">Todas las películas</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('filmsByYear') }}">Películas por año</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('filmsByGenre') }}">Películas por género</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('filmsBySortYear') }}">Películas ordenadas por año</a>
+                    <a class="list-group-item list-group-item-action" href="{{ route('countFilms') }}">Contador de películas</a>
+                </div>
+            </div>
+        </div>
 
-    <!-- Include any additional HTML or Blade directives here -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-dark text-white">
+                    <h2 class="h5 mb-0">Añadir Película</h2>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('film') }}" method="POST">
+                        {{ csrf_field() }}
 
-</body>
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" class="form-control" name="name" id="name" required>
+                        </div>
 
-</html>
+                        <div class="form-row">
+                            <div class="form-group col-sm-6">
+                                <label for="year">Año de estreno</label>
+                                <input type="number" class="form-control" name="year" id="year" required>
+                            </div>
+                            <div class="form-group col-sm-6">
+                                <label for="duration">Duración (min)</label>
+                                <input type="number" class="form-control" name="duration" id="duration" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-sm-6">
+                                <label for="genre">Género</label>
+                                <input type="text" class="form-control" name="genre" id="genre" required>
+                            </div>
+                            <div class="form-group col-sm-6">
+                                <label for="country">País</label>
+                                <input type="text" class="form-control" name="country" id="country" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="img_url">Imagen URL</label>
+                            <input type="text" class="form-control" name="img_url" id="img_url" placeholder="https://..." required>
+                        </div>
+
+                        <input type="submit" class="btn btn-primary btn-block" value="Enviar" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
