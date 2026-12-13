@@ -112,7 +112,7 @@ storage/app/public/films.json             data
 - **1.1. What are they and their purpose?** A route links a URL and an HTTP method to the code that answers it. Here they decide which listing, count or form action runs for each URL.
 - **1.2. Where are they defined?** In `routes/web.php`.
 - **1.3. How many are there?** Nine: the home page, seven listing routes and one route to add a film.
-- **1.4. How do they group?** The seven listing routes are in a group that uses the `year` middleware, inside a group with the `filmout` prefix. The route that adds a film is in a group with the `filmin` prefix. The home page is on its own.
+- **1.4. How do they group?** The seven listing routes are in a group with the `filmout` prefix, which sits inside a group that applies the `year` middleware. The route that adds a film is in a group with the `filmin` prefix. The home page is on its own.
 - **1.5. Which prefix do they use?** `filmout` for the routes that read films and `filmin` for the route that adds one.
 - **1.6. Which parameters do they use?** Optional `{year?}` and `{genre?}`. `films` takes both, `filmsByGenre` takes `genre`, and the other listings take `year`. `countFilms` and `filmin/film` take none: the new film comes in the form fields.
 
